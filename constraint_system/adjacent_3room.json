@@ -1,0 +1,100 @@
+{
+  "rooms": [
+    {
+      "id": 1,
+      "type": "Living Room",
+      "label": "Living Room",
+      "corners": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "area": 16.0
+    },
+    {
+      "id": 2,
+      "type": "Kitchen",
+      "label": "Kitchen",
+      "corners": [
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "area": 8.0
+    },
+    {
+      "id": 3,
+      "type": "Bedroom",
+      "label": "Bedroom",
+      "corners": [
+        [
+          6,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "area": 12.0
+    }
+  ],
+  "contour": [
+    [
+      0,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      0,
+      10
+    ]
+  ],
+  "generation_info": {
+    "solver_status": "OPTIMAL",
+    "solver_time": 0.00814366340637207,
+    "total_area": 100.0,
+    "objective_value": 100.0
+  }
+}

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floor Plan Generator - Diffusion AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .form-section h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 1.8em;
+        }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .room-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .room-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .room-item label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            text-transform: capitalize;
+        }
+
+        .room-item input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .room-item input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .controls h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .control-item {
+            margin-bottom: 15px;
+        }
+
+        .control-item label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .control-item input, .control-item select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .generate-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .result-section h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 1.8em;
+        }
+
+        .result-image {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            margin: 0 auto 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .placeholder {
+            color: #bdc3c7;
+            font-size: 1.2em;
+            text-align: center;
+        }
+
+        .loading {
+            display: none;
+            color: #3498db;
+            font-size: 1.2em;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .examples {
+            margin-top: 20px;
+        }
+
+        .examples h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .example-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .example-btn {
+            padding: 8px 15px;
+            background: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+
+        .example-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        .api-info {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .api-info h3 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        .api-info code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .room-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Floor Plan Generator</h1>
+            <p>Generate custom floor plans using AI diffusion models</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Room Requirements</h2>
+                
+                <div class="room-grid" id="roomGrid">
+                    <!-- Room inputs will be generated here -->
+                </div>
+
+                <div class="controls">
+                    <h3>Generation Settings</h3>
+                    
+                    <div class="control-item">
+                        <label for="inferenceSteps">Inference Steps (Quality)</label>
+                        <input type="range" id="inferenceSteps" min="10" max="100" value="50">
+                        <span id="stepsValue">50</span>
+                    </div>
+                    
+                    <div class="control-item">
+                        <label for="seed">Random Seed (Optional)</label>
+                        <input type="number" id="seed" placeholder="Leave empty for random">
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn" onclick="generateFloorPlan()">
+                    Generate Floor Plan
+                </button>
+
+                <div class="examples">
+                    <h3>Quick Examples</h3>
+                    <div class="example-buttons">
+                        <div class="example-btn" onclick="loadExample('apartment')">Small Apartment</div>
+                        <div class="example-btn" onclick="loadExample('family')">Family House</div>
+                        <div class="example-btn" onclick="loadExample('large')">Large House</div>
+                        <div class="example-btn" onclick="loadExample('luxury')">Luxury Villa</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h2>Generated Floor Plan</h2>
+                
+                <div class="result-image" id="resultImage">
+                    <div class="placeholder">
+                        <p>🏗️ Your generated floor plan will appear here</p>
+                        <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.7;">
+                            Configure room requirements and click generate
+                        </p>
+                    </div>
+                    <div class="loading" id="loading">
+                        <p>🔄 Generating floor plan...</p>
+                        <p style="font-size: 0.9em; margin-top: 5px;">This may take a few moments</p>
+                    </div>
+                </div>
+
+                <div class="status" id="status" style="display: none;"></div>
+
+                <div class="api-info">
+                    <h3>API Information</h3>
+                    <p>This interface connects to the FastAPI service at:</p>
+                    <p><code id="apiUrl">http://localhost:8000</code></p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">
+                        Make sure the API service is running: <code>python simple_api_service.py</code>
+                    </p>
+                    <p style="margin-top: 5px; font-size: 0.8em; color: #666;">
+                        Currently using rule-based generator. Train the diffusion model for ML-based generation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Room types configuration
+        const roomTypes = [
+            'living_room', 'kitchen', 'bedroom', 'bathroom', 'dining_room',
+            'study', 'balcony', 'entrance', 'corridor', 'storage',
+            'laundry', 'garage', 'guest_room', 'master_bedroom', 'closet', 'utility'
+        ];
+
+        const examples = {
+            apartment: {
+                living_room: 1, kitchen: 1, bedroom: 1, bathroom: 1
+            },
+            family: {
+                living_room: 1, kitchen: 1, bedroom: 2, bathroom: 2, dining_room: 1
+            },
+            large: {
+                living_room: 1, kitchen: 1, master_bedroom: 1, bedroom: 2, 
+                bathroom: 2, dining_room: 1, study: 1
+            },
+            luxury: {
+                living_room: 1, kitchen: 1, master_bedroom: 1, bedroom: 3,
+                bathroom: 3, dining_room: 1, study: 1, guest_room: 1,
+                balcony: 2, garage: 1, storage: 1
+            }
+        };
+
+        // API configuration
+        const API_BASE_URL = 'http://localhost:8000';
+
+        // Initialize the interface
+        function initializeInterface() {
+            generateRoomInputs();
+            setupEventListeners();
+            checkAPIStatus();
+        }
+
+        function generateRoomInputs() {
+            const roomGrid = document.getElementById('roomGrid');
+            roomGrid.innerHTML = '';
+
+            roomTypes.forEach(roomType => {
+                const roomItem = document.createElement('div');
+                roomItem.className = 'room-item';
+                
+                const label = roomType.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+                
+                roomItem.innerHTML = `
+                    <label for="${roomType}">${label}</label>
+                    <input type="number" id="${roomType}" min="0" max="10" value="0">
+                `;
+                
+                roomGrid.appendChild(roomItem);
+            });
+        }
+
+        function setupEventListeners() {
+            const stepsSlider = document.getElementById('inferenceSteps');
+            const stepsValue = document.getElementById('stepsValue');
+            
+            stepsSlider.addEventListener('input', function() {
+                stepsValue.textContent = this.value;
+            });
+        }
+
+        function loadExample(exampleName) {
+            const example = examples[exampleName];
+            
+            // Reset all inputs
+            roomTypes.forEach(roomType => {
+                document.getElementById(roomType).value = 0;
+            });
+            
+            // Set example values
+            Object.entries(example).forEach(([roomType, count]) => {
+                const input = document.getElementById(roomType);
+                if (input) {
+                    input.value = count;
+                }
+            });
+            
+            showStatus(`Loaded ${exampleName.replace('_', ' ')} example`, 'success');
+        }
+
+        async function checkAPIStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'healthy') {
+                    showStatus('✅ API service is running', 'success');
+                    
+                    // Check if model is loaded
+                    if (!data.model_loaded) {
+                        showStatus('⚠️ Model not loaded. Please train the model first.', 'error');
+                        document.getElementById('generateBtn').disabled = true;
+                    }
+                } else {
+                    throw new Error('API not healthy');
+                }
+            } catch (error) {
+                showStatus('❌ API service not available. Please start the service.', 'error');
+                document.getElementById('generateBtn').disabled = true;
+            }
+        }
+
+        async function generateFloorPlan() {
+            const generateBtn = document.getElementById('generateBtn');
+            const loading = document.getElementById('loading');
+            const resultImage = document.getElementById('resultImage');
+            
+            // Collect room requirements
+            const roomRequirements = {};
+            let totalRooms = 0;
+            
+            roomTypes.forEach(roomType => {
+                const value = parseInt(document.getElementById(roomType).value) || 0;
+                if (value > 0) {
+                    roomRequirements[roomType] = value;
+                    totalRooms += value;
+                }
+            });
+            
+            if (totalRooms === 0) {
+                showStatus('Please specify at least one room', 'error');
+                return;
+            }
+            
+            // Collect settings
+            const inferenceSteps = parseInt(document.getElementById('inferenceSteps').value);
+            const seed = document.getElementById('seed').value;
+            
+            // Prepare request
+            const requestData = {
+                room_requirements: roomRequirements,
+                num_inference_steps: inferenceSteps,
+                return_base64: true
+            };
+            
+            if (seed) {
+                requestData.seed = parseInt(seed);
+            }
+            
+            // Show loading state
+            generateBtn.disabled = true;
+            generateBtn.textContent = 'Generating...';
+            loading.classList.add('show');
+            resultImage.querySelector('.placeholder').style.display = 'none';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/generate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestData)
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.detail || 'Generation failed');
+                }
+                
+                const data = await response.json();
+                
+                if (data.success && data.image_base64) {
+                    // Display the generated image
+                    const img = document.createElement('img');
+                    img.src = `data:image/png;base64,${data.image_base64}`;
+                    img.alt = 'Generated Floor Plan';
+                    
+                    resultImage.innerHTML = '';
+                    resultImage.appendChild(img);
+                    
+                    const genInfo = data.generation_info;
+                    showStatus(
+                        `✅ Generated in ${genInfo.generation_time_seconds.toFixed(2)}s with ${genInfo.num_inference_steps} steps`,
+                        'success'
+                    );
+                } else {
+                    throw new Error(data.message || 'Generation failed');
+                }
+                
+            } catch (error) {
+                console.error('Generation error:', error);
+                showStatus(`❌ Error: ${error.message}`, 'error');
+                
+                // Restore placeholder
+                resultImage.innerHTML = `
+                    <div class="placeholder">
+                        <p>❌ Generation failed</p>
+                        <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.7;">
+                            ${error.message}
+                        </p>
+                    </div>
+                `;
+            } finally {
+                // Restore button state
+                generateBtn.disabled = false;
+                generateBtn.textContent = 'Generate Floor Plan';
+                loading.classList.remove('show');
+            }
+        }
+
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+            
+            // Auto-hide after 5 seconds for success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    status.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initializeInterface);
+    </script>
+</body>
+</html>

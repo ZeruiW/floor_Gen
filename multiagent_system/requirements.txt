@@ -1,0 +1,33 @@
+# Multi-Agent Floorplan Generation System Dependencies
+
+# Core framework
+langgraph>=0.0.40
+langchain-core>=0.1.0
+
+# LLM providers (choose one or both)
+langchain-openai>=0.0.8
+# langchain-google-genai>=0.0.8  # Uncomment if using Google Gemini
+
+# Data validation and serialization
+pydantic>=2.0.0
+
+# Geometric computations
+shapely>=2.0.0
+
+# Graph analysis
+networkx>=3.0
+
+# Web framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+
+# Additional utilities
+numpy>=1.24.0
+python-multipart>=0.0.6  # For FastAPI file uploads if needed
+python-dotenv>=1.0.0  # For loading .env files
+
+# Development dependencies (optional)
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+black>=23.0.0
+flake8>=6.0.0

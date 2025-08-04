@@ -1,0 +1,306 @@
+{
+  "rooms": [
+    {
+      "id": 1,
+      "type": "Entry",
+      "label": "Entry",
+      "corners": [
+        [
+          -0.12213912536405683,
+          0.2040922187594058
+        ],
+        [
+          2.102831672085867,
+          0.2040922187594058
+        ],
+        [
+          2.102831672085867,
+          2.42906301620933
+        ],
+        [
+          -0.12213912536405683,
+          2.42906301620933
+        ]
+      ],
+      "area": 4.9504950495049505
+    },
+    {
+      "id": 2,
+      "type": "Living Room",
+      "label": "Living Room",
+      "corners": [
+        [
+          3.624946975817126,
+          0.06245916987002842
+        ],
+        [
+          7.04547325111454,
+          0.06245916987002842
+        ],
+        [
+          7.04547325111454,
+          2.6936332277911164
+        ],
+        [
+          3.624946975817126,
+          2.6936332277911164
+        ]
+      ],
+      "area": 9.000000000000002
+    },
+    {
+      "id": 3,
+      "type": "Kitchen",
+      "label": "Kitchen",
+      "corners": [
+        [
+          7.8549296125749075,
+          -0.21906848458405076
+        ],
+        [
+          11.275455887872322,
+          -0.21906848458405076
+        ],
+        [
+          11.275455887872322,
+          2.4121055733370373
+        ],
+        [
+          7.8549296125749075,
+          2.4121055733370373
+        ]
+      ],
+      "area": 9.000000000000004
+    },
+    {
+      "id": 4,
+      "type": "Dining Room",
+      "label": "Dining Room",
+      "corners": [
+        [
+          0.27943717512971905,
+          3.1442073382909075
+        ],
+        [
+          3.699963450427133,
+          3.1442073382909075
+        ],
+        [
+          3.699963450427133,
+          5.775381396211996
+        ],
+        [
+          0.27943717512971905,
+          5.775381396211996
+        ]
+      ],
+      "area": 9.000000000000004
+    },
+    {
+      "id": 5,
+      "type": "Master Bedroom",
+      "label": "Master Bedroom",
+      "corners": [
+        [
+          3.683417720293887,
+          3.038257529228139
+        ],
+        [
+          7.103943995591301,
+          3.038257529228139
+        ],
+        [
+          7.103943995591301,
+          5.6694315871492265
+        ],
+        [
+          3.683417720293887,
+          5.6694315871492265
+        ]
+      ],
+      "area": 9.0
+    },
+    {
+      "id": 6,
+      "type": "Master Bathroom",
+      "label": "Master Bathroom",
+      "corners": [
+        [
+          7.5982691002991665,
+          2.752124318655933
+        ],
+        [
+          10.412659279220334,
+          2.752124318655933
+        ],
+        [
+          10.412659279220334,
+          5.383298376577021
+        ],
+        [
+          7.5982691002991665,
+          5.383298376577021
+        ]
+      ],
+      "area": 7.405150427645265
+    },
+    {
+      "id": 7,
+      "type": "Bedroom 2",
+      "label": "Bedroom 2",
+      "corners": [
+        [
+          0.05891840753880767,
+          6.06115334873014
+        ],
+        [
+          3.1419283807710556,
+          6.06115334873014
+        ],
+        [
+          3.1419283807710556,
+          8.63032832642368
+        ],
+        [
+          0.05891840753880767,
+          8.63032832642368
+        ]
+      ],
+      "area": 7.920792079207921
+    },
+    {
+      "id": 8,
+      "type": "Bathroom 2",
+      "label": "Bathroom 2",
+      "corners": [
+        [
+          3.7992684451528334,
+          5.761711377054526
+        ],
+        [
+          6.6136586240740005,
+          5.761711377054526
+        ],
+        [
+          6.6136586240740005,
+          8.392885434975614
+        ],
+        [
+          3.7992684451528334,
+          8.392885434975614
+        ]
+      ],
+      "area": 7.405150427645265
+    }
+  ],
+  "contour": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      11.40175425099138,
+      0.0
+    ],
+    [
+      11.40175425099138,
+      8.770580193070293
+    ],
+    [
+      0.0,
+      8.770580193070293
+    ]
+  ],
+  "generation_info": {
+    "revision_count": 1,
+    "remaining_critiques": 8,
+    "adjacency_graph": {
+      "Entry": [
+        "Living Room"
+      ],
+      "Living Room": [
+        "Entry",
+        "Kitchen",
+        "Dining Room"
+      ],
+      "Kitchen": [
+        "Living Room",
+        "Dining Room"
+      ],
+      "Dining Room": [
+        "Kitchen",
+        "Living Room"
+      ],
+      "Master Bedroom": [
+        "Master Bathroom"
+      ],
+      "Master Bathroom": [
+        "Master Bedroom"
+      ],
+      "Bedroom 2": [],
+      "Bathroom 2": []
+    },
+    "critiques": [
+      {
+        "code": "INACCESSIBLE_ROOM",
+        "message": "Room Master Bedroom cannot be reached from entry",
+        "severity": "high",
+        "offending_rooms": [
+          "room_4"
+        ]
+      },
+      {
+        "code": "INACCESSIBLE_ROOM",
+        "message": "Room Master Bathroom cannot be reached from entry",
+        "severity": "high",
+        "offending_rooms": [
+          "room_5"
+        ]
+      },
+      {
+        "code": "INACCESSIBLE_ROOM",
+        "message": "Room Bedroom 2 cannot be reached from entry",
+        "severity": "high",
+        "offending_rooms": [
+          "room_6"
+        ]
+      },
+      {
+        "code": "INACCESSIBLE_ROOM",
+        "message": "Room Bathroom 2 cannot be reached from entry",
+        "severity": "high",
+        "offending_rooms": [
+          "room_7"
+        ]
+      },
+      {
+        "code": "DEAD_END_ROOM",
+        "message": "Room Entry is a dead end, may affect circulation",
+        "severity": "medium",
+        "offending_rooms": [
+          "room_0"
+        ]
+      },
+      {
+        "code": "DEAD_END_ROOM",
+        "message": "Room Master Bedroom is a dead end, may affect circulation",
+        "severity": "medium",
+        "offending_rooms": [
+          "room_4"
+        ]
+      },
+      {
+        "code": "WASTED_SPACE",
+        "message": "Building has 37.4% unused space, indicating space waste",
+        "severity": "medium",
+        "offending_rooms": []
+      },
+      {
+        "code": "AREA_MISMATCH",
+        "message": "Total room area 63.7 differs too much from required 100.0",
+        "severity": "medium",
+        "offending_rooms": []
+      }
+    ]
+  }
+}

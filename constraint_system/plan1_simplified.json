@@ -1,0 +1,172 @@
+{
+  "rooms": [
+    {
+      "id": 1,
+      "type": "Primary Bedroom",
+      "label": "Primary Bedroom",
+      "corners": [
+        [
+          6,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "area": 16.0
+    },
+    {
+      "id": 2,
+      "type": "Bedroom",
+      "label": "Bedroom",
+      "corners": [
+        [
+          2,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "area": 12.0
+    },
+    {
+      "id": 3,
+      "type": "Bathroom",
+      "label": "Bathroom",
+      "corners": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "area": 8.0
+    },
+    {
+      "id": 4,
+      "type": "Kitchen",
+      "label": "Kitchen",
+      "corners": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "area": 15.0
+    },
+    {
+      "id": 5,
+      "type": "Living Room",
+      "label": "Living Room",
+      "corners": [
+        [
+          6,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "area": 24.0
+    },
+    {
+      "id": 6,
+      "type": "Dining Room",
+      "label": "Dining Room",
+      "corners": [
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "area": 12.0
+    }
+  ],
+  "contour": [
+    [
+      0,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      0,
+      10
+    ]
+  ],
+  "generation_info": {
+    "solver_status": "OPTIMAL",
+    "solver_time": 0.018245697021484375,
+    "total_area": 100.0,
+    "objective_value": 100.0
+  }
+}

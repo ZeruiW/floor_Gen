@@ -1,0 +1,29 @@
+# Constraint-Based Floorplan Generation System Dependencies
+
+# Core constraint solver
+ortools>=9.7.0
+
+# Data validation and serialization
+pydantic>=2.0.0
+
+# Geometric computations and visualization
+shapely>=2.0.0
+
+# Web framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+
+# Additional utilities
+numpy>=1.24.0
+python-multipart>=0.0.6  # For FastAPI file uploads if needed
+python-dotenv>=1.0.0     # For loading .env files
+
+# Optional visualization
+matplotlib>=3.7.0
+plotly>=5.0.0
+
+# Development dependencies (optional)
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+black>=23.0.0
+flake8>=6.0.0
